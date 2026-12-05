@@ -3,6 +3,13 @@
 # avoid silent failures
 set -e
 
+# This script is PID 1 while it prepares the environment, but as PID 1 bash
+# ignores signals with the default action. Install handlers so that a
+# SIGTERM/SIGINT received during startup stops the container immediately
+# instead of after the stop grace period (and a SIGKILL).
+trap 'echo "Received SIGTERM during startup, exiting"; exit 143' TERM
+trap 'echo "Received SIGINT during startup, exiting"; exit 130' INT
+
 ## error codes
 # 1 Generic error
 # 2 Invalid RENDERER_MODE value
@@ -834,7 +841,12 @@ fi
 
 if [[ -n "${STARTUP_DELAY_SEC}" ]] && [[ ${STARTUP_DELAY_SEC} != "0" ]]; then
     echo "About to sleep for $STARTUP_DELAY_SEC second(s)"
-    sleep $STARTUP_DELAY_SEC
+    # run sleep in background and wait for it so that a signal caught by the
+    # trap above can interrupt the delay
+    sleep $STARTUP_DELAY_SEC &
+    startup_sleep_pid=$!
+    wait $startup_sleep_pid
+    unset startup_sleep_pid
     echo "Ready to start."
 fi
 
