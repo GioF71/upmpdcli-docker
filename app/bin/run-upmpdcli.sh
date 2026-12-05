@@ -834,13 +834,16 @@ if [[ -n "${STARTUP_DELAY_SEC}" ]] && [[ ${STARTUP_DELAY_SEC} != "0" ]]; then
     echo "Ready to start."
 fi
 
-CMD_LINE="/usr/bin/upmpdcli -c $CONFIG_FILE"
-echo "CMD_LINE=[${CMD_LINE}]"
+CMD_LINE=(/usr/bin/upmpdcli -c "$CONFIG_FILE")
+echo "CMD_LINE=[${CMD_LINE[*]}]"
 
 if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
     echo "Running in USER MODE [$USER_NAME] ($PUID:$PGID) ..."
-    exec su $USER_NAME -c "$CMD_LINE"
+    export HOME=/nonexistent USER="$USER_NAME" LOGNAME="$USER_NAME" SHELL=/bin/bash
+    # use setpriv instead of su: upmpdcli becomes PID 1 and receives
+    # SIGTERM directly (su keeps an intermediate shell and delays exit)
+    exec setpriv --reuid="$PUID" --regid="$PGID" --init-groups "${CMD_LINE[@]}"
 else
     echo "Running as current uid [$current_user_id] ..."
-    exec $CMD_LINE
+    exec "${CMD_LINE[@]}"
 fi
