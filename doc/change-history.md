@@ -2,6 +2,7 @@
 
 Change Date|Major Changes
 ---|---
+2026-12-05|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc4
 2026-12-01|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc3
 2026-11-29|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc2
 2026-11-27|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc1
