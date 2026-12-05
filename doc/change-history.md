@@ -2,6 +2,7 @@
 
 Change Date|Major Changes
 ---|---
+2026-12-05|Sync with upstream 1.10.1 for `release`, with master for both `master` and `edge`
 2026-11-10|Submodule `edge` and `master` updated with current upstream `master`
 2026-11-08|Avoid to create user and execute chown if uid is 0 but PUID is set to 0
 2026-11-01|Submodule `master` updated to Subsonic Plugin 0.9.18
@@ -38,7 +39,7 @@ Change Date|Major Changes
 2026-04-20|Submodule `edge` updated to Subsonic Plugin 0.9.12
 2026-04-19|Submodule `edge` and `master` updated to Subsonic Plugin 0.9.11
 2026-04-18|Submodule `edge` updated to Subsonic Plugin 0.9.10
-2026-04-18|Submodules `release`, `master` and `edge` updated to upmpdcli 1.9.17
+2026-04-18|Submodules `release`, `master` and `edge` updated to upmpdcli
 2026-04-16|Submodules `release`, `master` and `edge` updated to upmpdcli 1.9.16
 2026-04-02|Submodule `edge` updated to Subsonic Plugin 0.9.9
 2026-04-02|Fixed [#642](https://github.com/GioF71/upmpdcli-docker/issues/642) in incoming `edge` build
