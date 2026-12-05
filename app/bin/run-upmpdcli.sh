@@ -744,11 +744,9 @@ if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
 
     DEFAULT_USER_NAME=upmpd-user
     DEFAULT_GROUP_NAME=upmpd-user
-    DEFAULT_HOME_DIR=/home/$DEFAULT_USER_NAME
 
     USER_NAME=$DEFAULT_USER_NAME
     GROUP_NAME=$DEFAULT_GROUP_NAME
-    HOME_DIR=$DEFAULT_HOME_DIR
 
     echo "Ensuring user with uid:[$PUID] gid:[$PGID] exists ...";
 
@@ -765,34 +763,20 @@ if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
     ### create user if it does not exist
     if [[ ! $(getent passwd $PUID) ]]; then
         echo "User with uid [$PUID] does not exist, creating..."
-        useradd -g $PGID -u $PUID -M $USER_NAME
+        useradd -g $PGID -u $PUID -M -d /nonexistent $USER_NAME
         echo "User [$USER_NAME] with uid [$PUID] created."
     else
         USER_NAME=$(getent passwd $PUID | cut -d: -f1)
         echo "user with uid [$PUID] name [$USER_NAME] already exists."
-        HOME_DIR="/home/$USER_NAME"
     fi
 
-    ### create home directory
-    if [[ ! -d "$HOME_DIR" ]]; then
-        echo "Home directory [$HOME_DIR] not found, creating."
-        mkdir -p $HOME_DIR
-        echo ". done."
-    fi
-
-    # set home to user
-    echo "Setting home directory to [$HOME_DIR] for user [$USER_NAME] ..."
-    usermod -d $HOME_DIR $USER_NAME
-    echo ". done."
+    # NOTE: no home directory is created. New users get /nonexistent as
+    # their home; upmpdcli always gets an explicit cachedir in the
+    # configuration file, so it never falls back to ~/.cache.
 
     # set shell
     echo "Setting shell to [/bin/bash] for user [$USER_NAME] ..."
     usermod -s /bin/bash $USER_NAME
-    echo ". done."
-
-    # set permission for home directory
-    echo "Setting home directory permissions ..."
-    chown -R $USER_NAME:$GROUP_NAME $HOME_DIR
     echo ". done."
 
     # Permissions of writable volumes
@@ -855,7 +839,7 @@ echo "CMD_LINE=[${CMD_LINE}]"
 
 if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
     echo "Running in USER MODE [$USER_NAME] ($PUID:$PGID) ..."
-    exec su - $USER_NAME -c "$CMD_LINE"
+    exec su $USER_NAME -c "$CMD_LINE"
 else
     echo "Running as current uid [$current_user_id] ..."
     exec $CMD_LINE
