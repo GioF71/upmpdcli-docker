@@ -2,6 +2,8 @@
 
 Change Date|Major Changes
 ---|---
+2026-12-08|Submodule `edge` and `master` updated to upstrem `master`
+2026-12-08|Submodule `master` updated to Subsonic Plugin 0.10.0
 2026-12-06|Submodule `edge` updated to Subsonic Plugin 0.10.0
 2026-12-06|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc5
 2026-12-05|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc4
