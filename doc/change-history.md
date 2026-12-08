@@ -2,7 +2,15 @@
 
 Change Date|Major Changes
 ---|---
-2026-12-05|Sync with upstream 1.10.1 for `release`, with master for both `master` and `edge`
+2026-12-08|Sync with upstream 1.10.1 for `release`, with master for both `master` and `edge`
+2026-12-08|Submodule `edge` and `master` updated to upstrem `master`
+2026-12-08|Submodule `master` updated to Subsonic Plugin 0.10.0
+2026-12-06|Submodule `edge` updated to Subsonic Plugin 0.10.0
+2026-12-06|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc5
+2026-12-05|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc4
+2026-12-01|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc3
+2026-11-29|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc2
+2026-11-27|Submodule `edge` updated to Subsonic Plugin 0.10.0.rc1
 2026-11-10|Submodule `edge` and `master` updated with current upstream `master`
 2026-11-08|Avoid to create user and execute chown if uid is 0 but PUID is set to 0
 2026-11-01|Submodule `master` updated to Subsonic Plugin 0.9.18
