@@ -2,6 +2,7 @@
 
 Change Date|Major Changes
 ---|---
+2026-12-08|Sync with upstream 1.10.1 for `release`, with master for both `master` and `edge`
 2026-12-08|Submodule `edge` and `master` updated to upstrem `master`
 2026-12-08|Submodule `master` updated to Subsonic Plugin 0.10.0
 2026-12-06|Submodule `edge` updated to Subsonic Plugin 0.10.0
@@ -46,7 +47,7 @@ Change Date|Major Changes
 2026-04-20|Submodule `edge` updated to Subsonic Plugin 0.9.12
 2026-04-19|Submodule `edge` and `master` updated to Subsonic Plugin 0.9.11
 2026-04-18|Submodule `edge` updated to Subsonic Plugin 0.9.10
-2026-04-18|Submodules `release`, `master` and `edge` updated to upmpdcli 1.9.17
+2026-04-18|Submodules `release`, `master` and `edge` updated to upmpdcli
 2026-04-16|Submodules `release`, `master` and `edge` updated to upmpdcli 1.9.16
 2026-04-02|Submodule `edge` updated to Subsonic Plugin 0.9.9
 2026-04-02|Fixed [#642](https://github.com/GioF71/upmpdcli-docker/issues/642) in incoming `edge` build
