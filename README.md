@@ -48,7 +48,7 @@ release|mother earth radio|0.0.5
 master|subsonic|0.9.18
 master|tidal|0.8.16
 master|mother earth radio|0.0.5
-edge|subsonic|0.9.18
+edge|subsonic|0.10.0.rc4
 edge|tidal|0.8.16
 edge|mother earth radio|0.0.5
 

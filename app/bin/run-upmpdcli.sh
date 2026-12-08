@@ -3,6 +3,13 @@
 # avoid silent failures
 set -e
 
+# This script is PID 1 while it prepares the environment, but as PID 1 bash
+# ignores signals with the default action. Install handlers so that a
+# SIGTERM/SIGINT received during startup stops the container immediately
+# instead of after the stop grace period (and a SIGKILL).
+trap 'echo "Received SIGTERM during startup, exiting"; exit 143' TERM
+trap 'echo "Received SIGINT during startup, exiting"; exit 130' INT
+
 ## error codes
 # 1 Generic error
 # 2 Invalid RENDERER_MODE value
@@ -737,11 +744,9 @@ if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
 
     DEFAULT_USER_NAME=upmpd-user
     DEFAULT_GROUP_NAME=upmpd-user
-    DEFAULT_HOME_DIR=/home/$DEFAULT_USER_NAME
 
     USER_NAME=$DEFAULT_USER_NAME
     GROUP_NAME=$DEFAULT_GROUP_NAME
-    HOME_DIR=$DEFAULT_HOME_DIR
 
     echo "Ensuring user with uid:[$PUID] gid:[$PGID] exists ...";
 
@@ -758,34 +763,20 @@ if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
     ### create user if it does not exist
     if [[ ! $(getent passwd $PUID) ]]; then
         echo "User with uid [$PUID] does not exist, creating..."
-        useradd -g $PGID -u $PUID -M $USER_NAME
+        useradd -g $PGID -u $PUID -M -d /nonexistent $USER_NAME
         echo "User [$USER_NAME] with uid [$PUID] created."
     else
         USER_NAME=$(getent passwd $PUID | cut -d: -f1)
         echo "user with uid [$PUID] name [$USER_NAME] already exists."
-        HOME_DIR="/home/$USER_NAME"
     fi
 
-    ### create home directory
-    if [[ ! -d "$HOME_DIR" ]]; then
-        echo "Home directory [$HOME_DIR] not found, creating."
-        mkdir -p $HOME_DIR
-        echo ". done."
-    fi
-
-    # set home to user
-    echo "Setting home directory to [$HOME_DIR] for user [$USER_NAME] ..."
-    usermod -d $HOME_DIR $USER_NAME
-    echo ". done."
+    # NOTE: no home directory is created. New users get /nonexistent as
+    # their home; upmpdcli always gets an explicit cachedir in the
+    # configuration file, so it never falls back to ~/.cache.
 
     # set shell
     echo "Setting shell to [/bin/bash] for user [$USER_NAME] ..."
     usermod -s /bin/bash $USER_NAME
-    echo ". done."
-
-    # set permission for home directory
-    echo "Setting home directory permissions ..."
-    chown -R $USER_NAME:$GROUP_NAME $HOME_DIR
     echo ". done."
 
     # Permissions of writable volumes
@@ -834,17 +825,25 @@ fi
 
 if [[ -n "${STARTUP_DELAY_SEC}" ]] && [[ ${STARTUP_DELAY_SEC} != "0" ]]; then
     echo "About to sleep for $STARTUP_DELAY_SEC second(s)"
-    sleep $STARTUP_DELAY_SEC
+    # run sleep in background and wait for it so that a signal caught by the
+    # trap above can interrupt the delay
+    sleep $STARTUP_DELAY_SEC &
+    startup_sleep_pid=$!
+    wait $startup_sleep_pid
+    unset startup_sleep_pid
     echo "Ready to start."
 fi
 
-CMD_LINE="/usr/bin/upmpdcli -c $CONFIG_FILE"
-echo "CMD_LINE=[${CMD_LINE}]"
+CMD_LINE=(/usr/bin/upmpdcli -c "$CONFIG_FILE")
+echo "CMD_LINE=[${CMD_LINE[*]}]"
 
 if [[ $current_user_id -eq 0 ]] && [[ $PUID -ne 0 ]]; then
     echo "Running in USER MODE [$USER_NAME] ($PUID:$PGID) ..."
-    exec su - $USER_NAME -c "$CMD_LINE"
+    export HOME=/nonexistent USER="$USER_NAME" LOGNAME="$USER_NAME" SHELL=/bin/bash
+    # use setpriv instead of su: upmpdcli becomes PID 1 and receives
+    # SIGTERM directly (su keeps an intermediate shell and delays exit)
+    exec setpriv --reuid="$PUID" --regid="$PGID" --init-groups "${CMD_LINE[@]}"
 else
     echo "Running as current uid [$current_user_id] ..."
-    exec $CMD_LINE
+    exec "${CMD_LINE[@]}"
 fi
