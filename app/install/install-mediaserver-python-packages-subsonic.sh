@@ -8,6 +8,6 @@ if [[ "${BUILD_MODE}" = "full" ]]; then
     elif [[ "${UPMPDCLI_SELECTOR}" == "master" ]]; then
         pip install --break-system-packages py-sonic==1.2.0 python-dateutil python-dotenv
     else
-        pip install --break-system-packages subsonic-connector==0.3.12 python-dateutil python-dotenv
+        pip install --break-system-packages py-sonic==1.2.0 python-dateutil python-dotenv
     fi
 fi

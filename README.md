@@ -42,13 +42,13 @@ See the following table for the versions of the plugins in the various images:
 
 BUILD_TYPE|PLUGIN|VERSION
 :---|:---|:---
-release|subsonic|0.10.1
+release|subsonic|0.10.0
 release|tidal|0.8.16
 release|mother earth radio|0.0.5
 master|subsonic|0.10.0
 master|tidal|0.8.16
 master|mother earth radio|0.0.5
-edge|subsonic|0.10.1
+edge|subsonic|0.10.2
 edge|tidal|0.8.16
 edge|mother earth radio|0.0.5
 
