@@ -2,6 +2,8 @@
 
 Change Date|Major Changes
 ---|---
+2026-12-24|Bumped `npupnp` to 6.3.3, `libupnpp` to 1.0.5 and `recoll` to 1.46.3
+2026-12-24|Submodule `master` updated to Subsonic Plugin 0.10.2
 2026-12-23|Submodule `edge` updated to Subsonic Plugin 0.10.2
 2026-12-19|Submodule `edge` updated to Subsonic Plugin 0.10.1
 2026-12-19|Sync modules with upstream
